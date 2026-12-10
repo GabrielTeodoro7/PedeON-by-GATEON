@@ -77,3 +77,24 @@ HTML, CSS, JavaScript, Supabase JS 2.x, Supabase Auth, PostgreSQL e Row Level Se
 ## Testes automatizados
 
 Execute `node --test tests/*.test.mjs` com Node.js 22+ na raiz do repositório. O workflow `.github/workflows/smoke.yml` executa os smoke tests em push para `main` e pull requests. São testes estáticos de sintaxe e integração dos componentes; não substituem testes de navegador, autenticação real, RLS por usuário ou checkout de ponta a ponta.
+
+## Vitrine pública de portfólio (preparação)
+
+A vitrine é um protótipo estático, não uma operação comercial. Ela inclui apenas a
+landing e uma simulação com cardápio e pedidos fictícios. Nenhum nome, endereço,
+pagamento ou progresso é coletado ou armazenado pela demonstração pública.
+O painel conectado, ON Control, Supabase e as fontes externas ficam fora do pacote.
+O pacote não altera a visibilidade do repositório.
+
+Para gerar e conferir localmente (use um diretório de saída que ainda não exista):
+
+```sh
+node --test tests/*.test.mjs
+node scripts/build-public-demo.mjs /tmp/pedeon-vitrine
+python3 -m http.server 8000 --directory /tmp/pedeon-vitrine
+```
+
+Abra `http://localhost:8000/`. O workflow de publicação só pode ser disparado
+manualmente a partir de `main` e depende de habilitar a fonte **GitHub Actions**
+em **Settings → Pages**. Nenhum endereço público é indicado até a confirmação
+de um deploy real. Não use Pages para hospedar o SaaS em produção.
