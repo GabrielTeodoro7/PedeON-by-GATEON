@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f4">
+  <meta name="description" content="Conheça o PedeON, projeto de Gabriel Teodoro para organizar cardápios e pedidos de restaurantes.">
+  <title>PedeON by GATEON | Cardápio, pedidos e operação</title>
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <a class="skip" href="#inicio">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="./landing.html" aria-label="Página inicial PedeON">
+      <span>Pede<span>ON</span></span><small>by GATEON</small>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#fluxo">Como funciona</a>
+      <a href="./painel.html">Abrir painel</a>
+    </nav>
+  </header>
+  <main id="inicio" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div>
+        <p class="eyebrow"><span></span> Produto em desenvolvimento</p>
+        <h1 id="titulo">Do cardápio ao balcão, <em>sem perder o pedido.</em></h1>
+        <p class="lead">O PedeON organiza cardápio, pedidos e andamento da cozinha no mesmo lugar. É um projeto de Gabriel Teodoro para a futura GATEON.</p>
+        <div class="actions">
+          <a class="btn primary" href="./index.html">Explorar demonstração <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="./painel.html">Conhecer painel conectado</a>
+        </div>
+        <p class="quiet">A demonstração roda no navegador e não faz cobranças nem entregas.</p>
+      </div>
+      <aside class="ticket" aria-label="Exemplo ilustrativo de pedido">
+        <div class="ticket-top">
+          <div><p class="label">COMANDA DE EXEMPLO</p><p class="order">Pedido 024</p></div>
+          <span class="badge">Ilustrativo</span>
+        </div>
+        <ul class="items">
+          <li><span>1 × Combo da casa</span><span>R$ 32,00</span></li>
+          <li><span>1 × Suco da casa</span><span>R$ 9,00</span></li>
+        </ul>
+        <div class="total"><span>Total do exemplo</span><strong>R$ 41,00</strong></div>
+        <ol class="steps" aria-label="Etapas do exemplo">
+          <li>Recebido</li>
+          <li aria-current="step">Em preparo</li>
+          <li>Pronto</li>
+        </ol>
+      </aside>
+    </section>
+    <section id="fluxo" class="flow wrap" aria-labelledby="fluxo-titulo">
+      <p class="eyebrow">Da vitrine à cozinha</p>
+      <h2 id="fluxo-titulo">O pedido muda de mãos. A informação não se perde.</h2>
+      <ol>
+        <li><span aria-hidden="true">01</span><h3>Monte a vitrine</h3><p>Cadastre o restaurante, organize as categorias e publique os produtos do cardápio no ambiente de teste.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Receba o pedido</h3><p>No painel conectado, o pedido é registrado com os preços consultados no banco, não com os valores da tela.</p></li>
+        <li><span aria-hidden="true">03</span><h3>Acompanhe o preparo</h3><p>Consulte as comandas e atualize o andamento conforme os pedidos saem da cozinha.</p></li>
+      </ol>
+    </section>
+    <section class="wrap" aria-labelledby="estado">
+      <div class="note">
+        <h2 id="estado">Teste sem confundir com produção.</h2>
+        <p>A demonstração usa dados de exemplo neste navegador. O painel conectado requer conta e grava no ambiente de teste. Não há cobrança nem entrega real por nenhum dos dois caminhos.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p><strong>PedeON by GATEON</strong><br>Projeto de Gabriel Teodoro.</p>
+    <a href="./index.html">Voltar para a demonstração</a>
+  </footer>
+</body>
+</html>
