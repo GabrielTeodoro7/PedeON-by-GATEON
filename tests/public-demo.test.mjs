@@ -33,6 +33,7 @@ test('a vitrine só contém cinco arquivos, com referências locais sob o prefix
   assert.match(read('index.html'), /href="\.\/demo\.html"/);
   assert.match(read('demo.html'), /href="\.\/index\.html"/);
   assert.match(read('styles.css'), /^:root\{/);
+  assert.ok(read('styles.css').endsWith(readFileSync(new URL('../scripts/public-demo.css', import.meta.url), 'utf8')));
   for (const file of ['styles.css', 'landing.css']) assert.doesNotMatch(read(file), /@import|url\s*\(/i);
 });
 

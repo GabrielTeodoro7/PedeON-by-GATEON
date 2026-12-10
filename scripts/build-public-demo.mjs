@@ -38,7 +38,7 @@ const assets = {
   'index.html': stamp(landing),
   'demo.html': stamp(demo),
   'landing.css': await source('landing.css'),
-  'styles.css': demoStyles,
+  'styles.css': demoStyles + '\n' + await source('scripts/public-demo.css'),
   'app.js': game
 };
 await Promise.all(Object.entries(assets).map(([name, content]) => writeFile(join(output, name), content, { flag: 'wx' })));

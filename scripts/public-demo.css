@@ -1,0 +1,33 @@
+/* Apply only to the generated portfolio demo, not the connected panel. */
+.layout { grid-template-columns: minmax(0, 1fr) 340px; }
+.layout > *, .hero > *, .navlinks > *, .order-top > * { min-inline-size: 0; }
+.filters { max-inline-size: 100%; overscroll-behavior-inline: contain; }
+.filter { flex: 0 0 auto; min-block-size: 44px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 290px; }
+}
+
+@media (max-width: 700px) {
+  .topbar { position: static; }
+  .layout, .products, .orders { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .navlinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .navlinks button { min-block-size: 44px; white-space: normal; text-align: start; }
+  .filters { flex-wrap: wrap; overflow: visible; }
+  .filter { padding-inline: 12px; }
+  .hero { gap: 14px; padding: 24px; }
+  .stat, .order { padding: 16px; }
+  .stat .value, .order { overflow-wrap: anywhere; }
+  .timeline { flex-wrap: wrap; }
+  .step { flex-basis: 4.5rem; }
+}
+
+@media (max-width: 400px) {
+  .hero { min-block-size: 0; }
+  .hero-art { display: none; }
+}
