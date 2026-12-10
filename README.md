@@ -1,13 +1,25 @@
 # 🍔 PedeON by GATEON
 
-Plataforma de pedidos para restaurantes. O repositório contém **duas experiências distintas**:
+Projeto de Gabriel Teodoro para a futura GATEON, em desenvolvimento. O repositório separa a apresentação do produto dos ambientes de teste:
+
+- **`landing.html`**: apresentação pública do projeto, sem cadastro ou chamadas a serviços externos.
 
 - **`index.html`**: protótipo demonstrativo de consumidor, restaurante, entregador e GATEON, com dados apenas no navegador (`localStorage`).
 - **`painel.html`**: MVP conectado ao **Supabase**, com autenticação, cadastro de restaurantes, categorias, produtos, pedidos e alteração de status.
 
-## Acessar
+## Acessar localmente
 
-Abra `painel.html` pelo servidor estático (ex.: `python -m http.server 5500`) e acesse `http://localhost:5500/painel.html`. Também há um link no topo da página inicial.
+Na raiz do repositório, execute `python3 -m http.server 5500` e acesse:
+
+| Página | Endereço local |
+| --- | --- |
+| Apresentação | [landing.html](http://localhost:5500/landing.html) |
+| Demonstração com dados no navegador | [index.html](http://localhost:5500/index.html) |
+| Painel de testes conectado | [painel.html](http://localhost:5500/painel.html) |
+| Planos ilustrativos | [planos.html](http://localhost:5500/planos.html) |
+| ON Control | [on-control.html](http://localhost:5500/on-control.html) |
+
+Não há endereço público da landing confirmado. Os links acima funcionam no servidor local.
 
 O frontend usa a **chave publicável** do projeto Supabase (segura para uso público com RLS). **Nunca inclua a chave secreta/service_role no frontend**.
 
@@ -31,11 +43,11 @@ O checkout chama uma função SQL que calcula os preços a partir do banco, evit
 
 ## Banco de dados
 
-Projeto Supabase: `PedeON-by-GATEON`. Tabelas: `restaurants`, `restaurant_members`, `categories`, `products`, `orders`, `order_items`. Migrações aplicadas diretamente no projeto hospedado.
+Projeto Supabase: `PedeON-by-GATEON`. Tabelas: `restaurants`, `restaurant_members`, `categories`, `products`, `orders`, `order_items`. A pasta `supabase/migrations/` versiona alterações; consulte `supabase/README.md` antes de aplicar em outro ambiente.
 
 ## Importante: limites atuais
 
-**Este é um MVP inicial, não um SaaS pronto para produção.** O protótipo em `index.html` não usa o banco remoto; use `painel.html` para o fluxo conectado. Ainda faltam pagamentos reais, frete, logística de motoboys, WhatsApp/IA, assinaturas, relatórios financeiros, estoque, mesas, GATEON superadmin, testes automatizados e deploy configurado. Não há processamento de pagamentos ou envio de entregas reais. Antes de uso comercial, implementar auditoria, rate limiting, antifraude, permissões detalhadas, LGPD e testes end-to-end.
+**Este é um MVP inicial, não um SaaS pronto para produção.** O protótipo em `index.html` não usa o banco remoto; use `painel.html` para o fluxo conectado. Ainda faltam pagamentos e assinaturas com cobrança real, cálculo de frete, logística integrada de entregadores, WhatsApp/IA em produção, relatórios financeiros completos, mesas e hospedagem pública confirmada. Alguns recursos administrativos e de estoque já têm fluxos de teste; consulte a tabela abaixo. Não há processamento de pagamentos ou envio de entregas reais. Antes de uso comercial, implementar auditoria, rate limiting, antifraude, permissões detalhadas, LGPD e testes end-to-end.
 
 ## Tecnologias
 
@@ -57,7 +69,7 @@ HTML, CSS, JavaScript, Supabase JS 2.x, Supabase Auth, PostgreSQL e Row Level Se
 | ON Smart | Modelos de resposta copiáveis; **não é IA nem WhatsApp integrado** |
 | ON Insights | Taxa de entrega calculada nos últimos 60 pedidos; não é DRE |
 | ON QR | Link compartilhável de cardápio por slug; imagem QR e pedidos de mesa pendentes |
-| ON Control | Superadmin multiempresa ainda não implementado |
+| ON Control | Planos, simulação de comissão, consulta de faturas e revisão administrativa de solicitações com auditoria; sem cobrança automática |
 
 **Antes de colocar em produção:** testar autenticação, permissões RLS, pedidos, avaliações e módulos com contas reais; reconciliar migrações anteriores no repositório; configurar hospedagem, pagamentos e integração WhatsApp. A integração automática GitHub–Supabase não foi habilitada por estas alterações.
 
