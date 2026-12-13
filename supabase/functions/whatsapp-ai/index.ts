@@ -2,13 +2,14 @@
 // Secrets obrigatórios no Supabase: META_VERIFY_TOKEN, META_APP_SECRET,
 // META_WHATSAPP_TOKEN, META_PHONE_NUMBER_ID, OPENAI_API_KEY.
 // Sem essas credenciais, o serviço NÃO envia mensagens nem inventa pedidos.
+import { readWebhookBody, extractMessages } from "./webhook.ts";
 const cors={"content-type":"application/json"};
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:cors});
 const enc=new TextEncoder();
-async function validSignature(body:string,signature:string,secret:string){
+async function validSignature(body:Uint8Array,signature:string,secret:string){
  if(!signature.startsWith("sha256="))return false;
  const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
- const hash=new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode(body)));
+ const hash=new Uint8Array(await crypto.subtle.sign("HMAC",key,body));
  const expected="sha256="+Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("");
  if(signature.length!==expected.length)return false;
  let diff=0;for(let i=0;i<expected.length;i++)diff|=signature.charCodeAt(i)^expected.charCodeAt(i);
@@ -29,15 +30,18 @@ Deno.serve(async(req)=>{
  const phoneId=Deno.env.get("META_PHONE_NUMBER_ID");
  const aiKey=Deno.env.get("OPENAI_API_KEY");
  if(!secret||!waToken||!phoneId||!aiKey)return json({error:"not_configured"},503);
- const body=await req.text();
- if(body.length>200000)return json({error:"payload_too_large"},413);
+ let body:Uint8Array|null;
+ try{body=await readWebhookBody(req)}catch{return json({error:"invalid_body"},400)}
+ if(body===null)return json({error:"payload_too_large"},413);
  if(!await validSignature(body,req.headers.get("x-hub-signature-256")??"",secret))
   return json({error:"invalid_signature"},401);
- let payload:any;try{payload=JSON.parse(body)}catch{return json({error:"invalid_json"},400)}
- const messages=(payload.entry??[]).flatMap((e:any)=>(e.changes??[]).flatMap((c:any)=>c.value?.messages??[]));
+ let payload:unknown;try{payload=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(body))}catch{return json({error:"invalid_json"},400)}
+ const messages=extractMessages(payload);
+ if(messages===null)return json({error:"invalid_payload"},400);
  for(const msg of messages.slice(0,10)){
-  if(msg.type!=="text"||typeof msg.text?.body!=="string"||!/^[0-9]{8,20}$/.test(msg.from??""))continue;
-  const question=msg.text.body.slice(0,1500);
+  const messageText=msg.text as {body?:unknown}|null|undefined;
+  if(msg.type!=="text"||typeof messageText?.body!=="string"||typeof msg.from!=="string"||!/^[0-9]{8,20}$/.test(msg.from))continue;
+  const question=messageText.body.slice(0,1500);
   try{
    const ai=await fetch("https://api.openai.com/v1/responses",{
     method:"POST",headers:{"authorization":"Bearer "+aiKey,"content-type":"application/json"},
